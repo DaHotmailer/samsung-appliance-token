@@ -65,7 +65,7 @@ two ways:
 
 ## Usage
 
-1. Put `cert.pem`, `samsung_device_token_listener.py` and
+1. Put `cert.pem`, `listener.py` and
    `request_device_token.py` in the same directory.
 2. On the appliance, switch on **Remote Control** (sometimes called
    **Smart Control**) and make sure the door is closed. Without this,
@@ -75,7 +75,7 @@ two ways:
 4. In the first window, start the listener:
 
    ```bash
-   python samsung_device_token_listener.py
+   python listener.py
    ```
 
    You should see:
@@ -207,7 +207,7 @@ certificate unless the security level is explicitly lowered.
 Modern Python (3.12+) removed `ssl.wrap_socket()`, and modern OpenSSL
 refuses certificates signed with weak hashing algorithms (such as MD5)
 by default, which this certificate uses. Both
-`samsung_device_token_listener.py` and `request_device_token.py` work
+`listener.py` and `request_device_token.py` work
 around this the same way: they build an `ssl.SSLContext` explicitly and
 lower the security level (`SECLEVEL=0`) and minimum TLS version before
 loading the certificate. This is deliberately narrow and only applied to
